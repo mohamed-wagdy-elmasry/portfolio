@@ -3,7 +3,7 @@ const asset = (p) => `${import.meta.env.BASE_URL}${p}`;
 export const PROFILE = {
   email: 'mohamed.wagdy.elmasry1@gmail.com',
   // Optional: paste a Web3Forms Access Key here (https://app.web3forms.com) to enable silent background email delivery
-  web3formsKey: '',
+  web3formsKey: 'ed962c72-27e3-40e2-a3c7-03c42c2be56b',
   phone: '+20 1080797172',
   whatsappUrl: 'https://wa.me/201080797172',
   linkedin: 'https://www.linkedin.com/in/mohamed-wagdy-el-masry',
