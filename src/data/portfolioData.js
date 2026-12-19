@@ -7,7 +7,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/mohamed-wagdy-el-masry',
   github: 'https://github.com/mohamed-wagdy-elmasry',
   cvUrl: asset('Mohamed-Wagdy-Elmasry-CV.pdf'),
-  avatarUrl: asset('avatar.jpg'),
+  avatarUrl: asset('avatar.webp'),
   freelanceLinks: [
     { name: 'Mostaql', nameAr: 'مستقل', url: 'https://mostaql.com/u/m_w_elmasry' },
     { name: 'Khamsat', nameAr: 'خمسات', url: 'https://khamsat.com/user/el_forma' },
@@ -850,10 +850,10 @@ export const PROJECTS = [
       'https://mostaql.com/portfolio/3462773-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-hungry-%D9%84%D8%B7%D9%84%D8%A8-%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85-%D9%86%D8%B8%D8%A7%D9%85-%D8%A8%D8%B1%D9%85%D8%AC%D9%80%D9%8A-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-android-ios',
     githubUrl: 'https://github.com/mohamed-wagdy-elmasry/Hungry',
     screenshots: [
-      asset('projects/hungry-1.jpg'),
-      asset('projects/hungry-2.jpg'),
-      asset('projects/hungry-3.jpg'),
-      asset('projects/hungry-4.jpg'),
+      asset('projects/hungry-1.webp'),
+      asset('projects/hungry-2.webp'),
+      asset('projects/hungry-3.webp'),
+      asset('projects/hungry-4.webp'),
     ],
   },
   {
@@ -889,9 +889,9 @@ export const PROJECTS = [
       'https://mostaql.com/portfolio/3520549-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B0%D9%83%D9%8A-%D8%A8%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D9%82%D9%86%D9%8A-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-flutter-restful-api',
     githubUrl: 'https://github.com/mohamed-wagdy-elmasry/Smart-Recipe-App',
     screenshots: [
-      asset('projects/recipe-1.png'),
-      asset('projects/recipe-2.png'),
-      asset('projects/recipe-3.png'),
+      asset('projects/recipe-1.webp'),
+      asset('projects/recipe-2.webp'),
+      asset('projects/recipe-3.webp'),
     ],
   },
   {
@@ -927,9 +927,9 @@ export const PROJECTS = [
       'https://mostaql.com/portfolio/3483569-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%AA%D8%B3%D9%88%D9%82-%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A-%D8%B0%D9%83%D9%8A-%D9%84%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9-grocery-e-commerce-app',
     githubUrl: null,
     screenshots: [
-      asset('projects/grabber-1.jpg'),
-      asset('projects/grabber-2.jpg'),
-      asset('projects/grabber-3.jpg'),
+      asset('projects/grabber-1.webp'),
+      asset('projects/grabber-2.webp'),
+      asset('projects/grabber-3.webp'),
     ],
   },
 ];

@@ -415,12 +415,19 @@ function AppScreen({ projectId, lang }) {
 
 export default function PhoneStage3D({ activeProject, lang }) {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [loadedMap, setLoadedMap] = useState({});
   const screenshots = activeProject.screenshots || [];
   const hasRealShots = screenshots.length > 0;
+  const currentSrc = hasRealShots ? screenshots[slideIdx] : null;
+  const isLoaded = currentSrc ? Boolean(loadedMap[currentSrc]) : true;
 
   useEffect(() => {
     setSlideIdx(0);
   }, [activeProject.id]);
+
+  const markLoaded = (src) => {
+    setLoadedMap((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
 
   const nextSlide = () => setSlideIdx((prev) => (prev + 1) % screenshots.length);
   const prevSlide = () =>
@@ -492,20 +499,29 @@ export default function PhoneStage3D({ activeProject, lang }) {
 
           {/* Live App Screen or Real Project Screenshot Carousel */}
           <div className="relative flex-1 overflow-hidden bg-[#08080A]">
+            {hasRealShots && !isLoaded && (
+              <div className="pointer-events-none absolute inset-0 z-10 animate-pulse bg-gradient-to-b from-zinc-900 via-zinc-800/80 to-zinc-900" />
+            )}
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${activeProject.id}-${slideIdx}`}
-                initial={{ opacity: 0, scale: 0.97 }}
+                initial={{ opacity: 0, scale: 0.985 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
                 className="h-full w-full"
               >
                 {hasRealShots ? (
                   <div className="flex h-full w-full items-center justify-center bg-[#08080A]">
                     <img
-                      src={screenshots[slideIdx]}
+                      src={currentSrc}
                       alt={`${activeProject.name[lang]} screen ${slideIdx + 1}`}
+                      loading="eager"
+                      decoding="async"
+                      onLoad={() => markLoaded(currentSrc)}
+                      ref={(el) => {
+                        if (el && el.complete && currentSrc) markLoaded(currentSrc);
+                      }}
                       className={
                         activeProject.landscape
                           ? 'w-full h-auto object-contain px-1'

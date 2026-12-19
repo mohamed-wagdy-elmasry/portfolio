@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X, CheckCircle2, ExternalLink } from 'lucide-react';
 import PhoneStage3D from './PhoneStage3D';
@@ -12,6 +12,31 @@ export default function ProjectsSection({ t, lang }) {
 
   const filtered =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category.includes(filter));
+
+  // Background-preload all app icons & primary screenshots after initial hero paint
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      PROJECTS.forEach((p) => {
+        if (p.icon) {
+          const i = new Image();
+          i.src = p.icon;
+        }
+        if (p.screenshots?.[0]) {
+          const s = new Image();
+          s.src = p.screenshots[0];
+        }
+      });
+    }, 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Immediately preload remaining slides for the currently selected project
+  useEffect(() => {
+    (activeProject?.screenshots || []).slice(1).forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, [activeProject?.id]);
 
   const mostaqlUrl = PROFILE.freelanceLinks.find((l) => l.name === 'Mostaql')?.url;
 
@@ -250,6 +275,7 @@ export default function ProjectsSection({ t, lang }) {
                       key={img}
                       src={img}
                       alt={`${modalProject.name[lang]} preview ${i + 1}`}
+                      decoding="async"
                       className="h-52 w-auto shrink-0 rounded-2xl border border-black/10 object-cover dark:border-white/10"
                     />
                   ))}

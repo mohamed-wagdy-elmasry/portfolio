@@ -170,9 +170,9 @@ export default function HeroSection({ t, lang }) {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.65, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="relative lg:col-span-5"
           >
             <div className="relative mx-auto max-w-[390px]">
@@ -183,6 +183,9 @@ export default function HeroSection({ t, lang }) {
                   style={{ y: portraitY, scale: portraitScale }}
                   src={PROFILE.avatarUrl}
                   alt={t.hero.name}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080A]/45 via-transparent to-transparent" />
