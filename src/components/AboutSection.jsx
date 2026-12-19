@@ -25,8 +25,8 @@ export default function AboutSection({ t, lang }) {
         >
           <p className="font-editorial text-2xl leading-snug text-[#111113] dark:text-[#F5F5F2] sm:text-3xl">
             {isAr
-              ? '«أجمع بين نظافة الهندسة البرمجية وحسّ تصميم UI/UX لأحوّل أفكار العملاء إلى تطبيقات حقيقية منشورة على App Store و Google Play.»'
-              : '“Bridging Clean Architecture with UI/UX sensibility to turn ambitious ideas into polished apps shipped on the App Store & Google Play.”'}
+              ? 'أجمع بين نظافة الهندسة البرمجية وحسّ تصميم UI/UX لأحوّل أفكار العملاء إلى تطبيقات حقيقية منشورة على App Store و Google Play.'
+              : 'Bridging Clean Architecture with UI/UX sensibility to turn ambitious ideas into polished apps shipped on the App Store & Google Play.'}
           </p>
 
           <p className="mt-6 text-base leading-relaxed text-stone-600 dark:text-zinc-400">
