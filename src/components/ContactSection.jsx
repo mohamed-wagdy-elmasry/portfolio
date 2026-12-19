@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Check, ArrowUpRight, MessageCircle, ChevronDown } from 'lucide-react';
+import { Copy, Check, ArrowUpRight, MessageCircle, ChevronDown, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 export default function ContactSection({ t, lang }) {
+  const formRef = useRef(null);
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | opened_whatsapp | opened_gmail | error
   const [showMoreLinks, setShowMoreLinks] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -16,18 +17,28 @@ export default function ContactSection({ t, lang }) {
   });
   const isAr = lang === 'ar';
   const moreLinks = PROFILE.moreFreelanceLinks || [];
+  const hasWeb3FormsKey = Boolean(PROFILE.web3formsKey && PROFILE.web3formsKey.trim());
 
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
     PROFILE.email
   )}`;
 
-  const gmailFallbackUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-    PROFILE.email
-  )}&su=${encodeURIComponent(
-    `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`
-  )}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\n\nDetails:\n${formData.message}`
-  )}`;
+  const buildFormattedBody = () =>
+    isAr
+      ? `الاسم: ${formData.name}\nالبريد الإلكتروني: ${formData.email}\nنوع المشروع: ${formData.projectType}\n\nالتفاصيل:\n${formData.message}`
+      : `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\n\nDetails:\n${formData.message}`;
+
+  const buildWhatsAppUrl = () => {
+    const header = isAr ? 'مرحباً محمد، عندي تفاصيل مشروع جديد:\n\n' : 'Hi Mohamed, I have a new project inquiry:\n\n';
+    return `${PROFILE.whatsappUrl}?text=${encodeURIComponent(header + buildFormattedBody())}`;
+  };
+
+  const buildGmailUrl = () =>
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      PROFILE.email
+    )}&su=${encodeURIComponent(
+      `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`
+    )}&body=${encodeURIComponent(buildFormattedBody())}`;
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(PROFILE.email);
@@ -35,27 +46,47 @@ export default function ContactSection({ t, lang }) {
     setTimeout(() => setCopied(false), 2200);
   };
 
+  const handleSendViaGmail = () => {
+    if (formRef.current && !formRef.current.reportValidity()) return;
+    window.open(buildGmailUrl(), '_blank', 'noopener,noreferrer');
+    setStatus('opened_gmail');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Instant zero-failure WhatsApp delivery when no Web3Forms key is configured
+    if (!hasWeb3FormsKey) {
+      window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer');
+      setStatus('opened_whatsapp');
+      return;
+    }
+
+    // Silent background email via Web3Forms with strict 8s timeout
     setStatus('sending');
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: PROFILE.web3formsKey.trim(),
+          subject: `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`,
+          from_name: formData.name,
           name: formData.name,
           email: formData.email,
           project_type: formData.projectType,
           message: formData.message,
-          _subject: `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`,
-          _template: 'table',
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.success !== 'false') {
+      if (res.ok && data.success) {
         setStatus('sent');
         setFormData({
           name: '',
@@ -68,6 +99,8 @@ export default function ContactSection({ t, lang }) {
       }
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -99,6 +132,7 @@ export default function ContactSection({ t, lang }) {
                 {PROFILE.email}
               </a>
               <button
+                type="button"
                 onClick={handleCopyEmail}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-[11px] font-semibold text-stone-600 transition hover:border-[#9E7B2F] hover:text-[#9E7B2F] dark:border-white/10 dark:text-zinc-400 dark:hover:border-[#D4AF37] dark:hover:text-[#D4AF37] cursor-pointer"
               >
@@ -212,6 +246,7 @@ export default function ContactSection({ t, lang }) {
         </div>
 
         <motion.form
+          ref={formRef}
           onSubmit={handleSubmit}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -280,22 +315,42 @@ export default function ContactSection({ t, lang }) {
             />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="inline-flex items-center gap-2 rounded-full bg-[#111113] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#F5F5F2] transition hover:bg-[#9E7B2F] disabled:opacity-60 dark:bg-[#F5F5F2] dark:text-[#08080A] dark:hover:bg-[#D4AF37] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#111113] px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#F5F5F2] transition hover:bg-[#9E7B2F] disabled:opacity-60 dark:bg-[#D4AF37] dark:text-[#08080A] dark:hover:bg-[#E8D08B] cursor-pointer"
             >
-              <span>
-                {status === 'sending'
-                  ? isAr
-                    ? 'جاري الإرسال...'
-                    : 'SENDING...'
-                  : t.contact.form.submit}
-              </span>
-              <ArrowUpRight className="h-4 w-4" />
+              {hasWeb3FormsKey ? (
+                <>
+                  <span>
+                    {status === 'sending'
+                      ? isAr
+                        ? 'جاري الإرسال...'
+                        : 'SENDING...'
+                      : t.contact.form.submit}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{isAr ? 'إرسال عبر واتساب' : 'SEND VIA WHATSAPP'}</span>
+                </>
+              )}
             </button>
 
+            <button
+              type="button"
+              onClick={handleSendViaGmail}
+              className="inline-flex items-center gap-2 rounded-full border border-black/15 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#111113] transition hover:border-[#9E7B2F] hover:text-[#9E7B2F] dark:border-white/15 dark:text-[#F5F5F2] dark:hover:border-[#D4AF37] dark:hover:text-[#D4AF37] cursor-pointer"
+            >
+              <Mail className="h-4 w-4" />
+              <span>{isAr ? 'إرسال عبر GMAIL' : 'SEND VIA GMAIL'}</span>
+            </button>
+          </div>
+
+          <div className="mt-4">
             {status === 'sent' && (
               <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                 {isAr
@@ -304,17 +359,43 @@ export default function ContactSection({ t, lang }) {
               </p>
             )}
 
+            {status === 'opened_whatsapp' && (
+              <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                {isAr
+                  ? 'تم تجهيز رسالتك وفتح واتساب مباشرة — اضغط إرسال للتواصل فوراً!'
+                  : 'Your inquiry is ready in WhatsApp — hit send to connect instantly!'}
+              </p>
+            )}
+
+            {status === 'opened_gmail' && (
+              <p className="text-xs font-medium text-[#9E7B2F] dark:text-[#D4AF37]">
+                {isAr
+                  ? 'تم تجهيز رسالتك وفتح Gmail — اضغط إرسال للتأكيد!'
+                  : 'Your inquiry is pre-filled in Gmail — hit send to deliver!'}
+              </p>
+            )}
+
             {status === 'error' && (
               <p className="text-xs font-medium text-rose-600 dark:text-rose-400">
-                {isAr ? 'تعذر الإرسال المباشر — ' : 'Direct send failed — '}
+                {isAr ? 'تعذر الإرسال الخلفي — أرسلها فوراً عبر ' : 'Direct send unavailable — send instantly via '}
                 <a
-                  href={gmailFallbackUrl}
+                  href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noreferrer"
-                  className="underline font-bold"
+                  className="font-bold underline"
                 >
-                  {isAr ? 'افتح Gmail لإرسالها فوراً' : 'Open Gmail Compose'}
+                  WhatsApp
                 </a>
+                {isAr ? ' أو ' : ' or '}
+                <a
+                  href={buildGmailUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-bold underline"
+                >
+                  Gmail
+                </a>
+                .
               </p>
             )}
           </div>
