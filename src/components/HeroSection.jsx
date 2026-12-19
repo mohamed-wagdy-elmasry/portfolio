@@ -78,10 +78,13 @@ export default function HeroSection({ t, lang }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-[#111113] dark:text-[#F5F5F2] sm:text-5xl lg:text-[58px]"
+                className="font-editorial italic text-5xl font-semibold leading-[1.04] tracking-tight text-[#9E7B2F] dark:text-[#D4AF37] sm:text-6xl lg:text-[72px]"
               >
                 {isAr ? (
-                  'محمد وجدي المصري'
+                  <>
+                    محمد وجدي
+                    <span className="block">المصري</span>
+                  </>
                 ) : (
                   <>
                     Mohamed
