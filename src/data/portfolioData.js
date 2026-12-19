@@ -7,7 +7,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/mohamed-wagdy-el-masry',
   github: 'https://github.com/mohamed-wagdy-elmasry',
   cvUrl: asset('Mohamed-Wagdy-Elmasry-CV.pdf'),
-  avatarUrl: asset('avatar.webp'),
+  avatarUrl: asset('avatar.webp?v=2'),
   freelanceLinks: [
     { name: 'Mostaql', nameAr: 'مستقل', url: 'https://mostaql.com/u/m_w_elmasry' },
     { name: 'Khamsat', nameAr: 'خمسات', url: 'https://khamsat.com/user/el_forma' },
