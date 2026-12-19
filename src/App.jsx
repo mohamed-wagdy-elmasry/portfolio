@@ -9,6 +9,7 @@ import DeliveryPipeline from './components/DeliveryPipeline';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import JourneySection from './components/JourneySection';
+import ReviewsSection from './components/ReviewsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import { CONTENT } from './data/portfolioData';
@@ -49,6 +50,7 @@ export default function App() {
           <DeliveryPipeline t={t} />
           <SkillsSection t={t} />
           <JourneySection t={t} />
+          <ReviewsSection t={t} lang={lang} />
           <ContactSection t={t} lang={lang} />
         </main>
         <Footer t={t} />

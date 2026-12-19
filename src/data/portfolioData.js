@@ -36,6 +36,7 @@ export const CONTENT = {
       projects: 'Projects',
       skills: 'Skills',
       experience: 'Journey',
+      reviews: 'Reviews',
       contact: 'Contact',
       resume: 'Resume',
     },
@@ -269,6 +270,14 @@ export const CONTENT = {
         },
       ],
     },
+    reviews: {
+      eyebrow: 'CLIENT REVIEWS',
+      title: 'Verified 5.0 Client Feedback',
+      subtitle:
+        'Real, verified 5-star reviews from clients on Mostaql and Khamsat — click any card to inspect the original review.',
+      ratingBadge: '5.0 / 5.0 Average Rating',
+      verifiedLabel: 'Verify Review',
+    },
     contact: {
       eyebrow: 'LET’S BUILD SOMETHING GREAT',
       title: 'Ready to Launch Your Next Mobile App?',
@@ -311,6 +320,7 @@ export const CONTENT = {
       projects: 'المشاريع',
       skills: 'المهارات',
       experience: 'المسيرة',
+      reviews: 'التقييمات',
       contact: 'تواصل معي',
       resume: 'السيرة الذاتية',
     },
@@ -544,6 +554,14 @@ export const CONTENT = {
         },
       ],
     },
+    reviews: {
+      eyebrow: 'آراء العملاء',
+      title: 'تقييمات موثّقة بتقدير 5.0 / 5',
+      subtitle:
+        'شهادات حقيقية من عملاء على مستقل وخمسات — يمكنك الضغط على أي تقييم للتحقق منه مباشرة على المنصة.',
+      ratingBadge: 'متوسط التقييم 5.0 / 5.0',
+      verifiedLabel: 'تحقق من التقييم',
+    },
     contact: {
       eyebrow: 'لنبنِ تطبيقك القادم معاً',
       title: 'جاهز لإطلاق مشروعك على المتاجر؟',
@@ -579,6 +597,69 @@ export const CONTENT = {
     },
   },
 };
+
+export const REVIEWS = [
+  {
+    id: 'khamsat-1156401',
+    client: { en: 'Abdelrahman A.', ar: 'Abdelrahman A.' },
+    platform: { en: 'Khamsat', ar: 'خمسات' },
+    rating: 5,
+    project: {
+      en: 'Flutter Auth UI & Smart Validation',
+      ar: 'تصميم وبرمجة شاشات تسجيل دخول Flutter مع نظام تحقق ذكي',
+    },
+    quote: {
+      en: 'Delivered as fast as possible with continuous communication to achieve the highest quality. Great work — looking forward to future collaborations.',
+      ar: 'تم عمل الطلب بأسرع وقت ممكن والتواصل بشكل مستمر للوصول لأفضل جودة. يعطيكم العافية لنا تعاملات مستقبلية إن شاء الله.',
+    },
+    url: 'https://khamsat.com/user/el_forma/reviews/1156401',
+  },
+  {
+    id: 'mostaql-10100288',
+    client: { en: 'Khalid A.', ar: 'خالد ع.' },
+    platform: { en: 'Mostaql', ar: 'مستقل' },
+    rating: 5,
+    project: {
+      en: 'Apple Developer Account & Store Setup',
+      ar: 'حل مشكلة إنشاء حساب Apple Developer',
+    },
+    quote: {
+      en: 'Responsive, fast, and thorough in his work. Highly recommended.',
+      ar: 'الله يعطيك العافية، متجاوب وسريع ومتقن في عمله، أنصح بالتعامل معه.',
+    },
+    url: 'https://mostaql.com/u/m_w_elmasry/reviews/10100288',
+  },
+  {
+    id: 'mostaql-9801507',
+    client: { en: 'Marwan S.', ar: 'مروان ص.' },
+    platform: { en: 'Mostaql', ar: 'مستقل' },
+    rating: 5,
+    project: {
+      en: 'Flutter IoT App Publishing on Apple App Store',
+      ar: 'رفع تطبيق Flutter (إنترنت الأشياء IoT) على متجر آبل',
+    },
+    quote: {
+      en: 'Excellent work and true professionalism throughout the delivery.',
+      ar: 'شغل ممتاز واحترافية بالعمل، الله يعطيك العافية يارب.',
+    },
+    url: 'https://mostaql.com/u/m_w_elmasry/reviews/9801507',
+  },
+  {
+    id: 'mostaql-9847912',
+    client: { en: 'Mohamed A.', ar: 'محمد ا.' },
+    platform: { en: 'Mostaql', ar: 'مستقل' },
+    rating: 5,
+    project: {
+      en: 'Flutter Classifieds App + Laravel Admin Panel',
+      ar: 'تعديل وتجهيز تطبيق إعلانات مبوبة Flutter + لوحة تحكم Laravel',
+    },
+    quote: {
+      en: 'Work was completed cleanly and delivered exactly as agreed.',
+      ar: 'لقد تم إنهاء العمل حسب الاتفاق.',
+    },
+    url: 'https://mostaql.com/u/m_w_elmasry/reviews/9847912',
+  },
+];
 
 export const PROJECTS = [
   {

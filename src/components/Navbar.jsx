@@ -19,6 +19,7 @@ export default function Navbar({ lang, setLang, theme, setTheme, t }) {
     { href: '#pipeline', label: t.nav.pipeline },
     { href: '#skills', label: t.nav.skills },
     { href: '#journey', label: t.nav.experience },
+    { href: '#reviews', label: t.nav.reviews },
     { href: '#contact', label: t.nav.contact },
   ];
 

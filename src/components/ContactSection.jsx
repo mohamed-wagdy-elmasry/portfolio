@@ -79,7 +79,7 @@ export default function ContactSection({ t, lang }) {
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="font-mono-code text-xs tracking-[0.22em] text-[#9E7B2F] uppercase dark:text-[#D4AF37]">
-            06 / {t.contact.eyebrow}
+            07 / {t.contact.eyebrow}
           </p>
           <h2 className="font-display mt-3 text-3xl font-bold leading-tight text-[#111113] dark:text-[#F5F5F2] sm:text-5xl">
             {t.contact.title}
