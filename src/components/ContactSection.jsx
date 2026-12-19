@@ -1,13 +1,12 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Check, ArrowUpRight, MessageCircle, ChevronDown, Mail } from 'lucide-react';
+import { Copy, Check, ArrowUpRight, MessageCircle, ChevronDown } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 export default function ContactSection({ t, lang }) {
-  const formRef = useRef(null);
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | opened_whatsapp | opened_gmail | error
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | opened_whatsapp | error
   const [showMoreLinks, setShowMoreLinks] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -44,12 +43,6 @@ export default function ContactSection({ t, lang }) {
     navigator.clipboard?.writeText(PROFILE.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
-  };
-
-  const handleSendViaGmail = () => {
-    if (formRef.current && !formRef.current.reportValidity()) return;
-    window.open(buildGmailUrl(), '_blank', 'noopener,noreferrer');
-    setStatus('opened_gmail');
   };
 
   const handleSubmit = async (e) => {
@@ -246,7 +239,6 @@ export default function ContactSection({ t, lang }) {
         </div>
 
         <motion.form
-          ref={formRef}
           onSubmit={handleSubmit}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -339,15 +331,6 @@ export default function ContactSection({ t, lang }) {
                 </>
               )}
             </button>
-
-            <button
-              type="button"
-              onClick={handleSendViaGmail}
-              className="inline-flex items-center gap-2 rounded-full border border-black/15 px-6 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#111113] transition hover:border-[#9E7B2F] hover:text-[#9E7B2F] dark:border-white/15 dark:text-[#F5F5F2] dark:hover:border-[#D4AF37] dark:hover:text-[#D4AF37] cursor-pointer"
-            >
-              <Mail className="h-4 w-4" />
-              <span>{isAr ? 'إرسال عبر GMAIL' : 'SEND VIA GMAIL'}</span>
-            </button>
           </div>
 
           <div className="mt-4">
@@ -364,14 +347,6 @@ export default function ContactSection({ t, lang }) {
                 {isAr
                   ? 'تم تجهيز رسالتك وفتح واتساب مباشرة — اضغط إرسال للتواصل فوراً!'
                   : 'Your inquiry is ready in WhatsApp — hit send to connect instantly!'}
-              </p>
-            )}
-
-            {status === 'opened_gmail' && (
-              <p className="text-xs font-medium text-[#9E7B2F] dark:text-[#D4AF37]">
-                {isAr
-                  ? 'تم تجهيز رسالتك وفتح Gmail — اضغط إرسال للتأكيد!'
-                  : 'Your inquiry is pre-filled in Gmail — hit send to deliver!'}
               </p>
             )}
 
