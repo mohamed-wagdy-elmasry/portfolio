@@ -58,10 +58,10 @@ export const CONTENT = {
       ctaSecondary: 'Start a Project',
       phoneHint: 'Move cursor to tilt 3D • Tap tabs to switch live app preview',
       stats: [
-        { value: '2+', label: 'Years Experience' },
+        { value: '1+', label: 'Year Experience' },
         { value: '6', label: 'Live Store Apps' },
-        { value: '12', label: 'Team Members Led' },
-        { value: '95%', label: 'NTI UI/UX Score' },
+        { value: '5.0 ★', label: 'Client Rating' },
+        { value: '100%', label: 'On-Time Delivery' },
       ],
     },
     about: {
@@ -342,10 +342,10 @@ export const CONTENT = {
       ctaSecondary: 'ابدأ مشروعك الآن',
       phoneHint: 'حرّك الماوس لإمالة الهاتف 3D • اضغط للتنقل بين التطبيقات لايف',
       stats: [
-        { value: '+2', label: 'سنوات خبرة عملية' },
-        { value: '6', label: 'تطبيقات منشورة بالمتاجر' },
-        { value: '12', label: 'عضو بفريق التخرج' },
-        { value: '95%', label: 'تقييم منحة UI/UX' },
+        { value: '+1', label: 'سنة خبرة عملية' },
+        { value: '6', label: 'تطبيقات بالمتاجر' },
+        { value: '5.0 ★', label: 'تقييم العملاء' },
+        { value: '100%', label: 'التزام بالمواعيد' },
       ],
     },
     about: {

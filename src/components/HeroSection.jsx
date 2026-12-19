@@ -10,7 +10,7 @@ const MARQUEE_ITEMS_EN = [
   'CODEMAGIC CI/CD',
   'CLEAN ARCHITECTURE & BLOC',
   'LARAVEL & FIREBASE',
-  'UI/UX DESIGN (95% NTI)',
+  '5.0 ★ VERIFIED CLIENT RATING',
   'EGYPT & GULF CLIENTS',
 ];
 
@@ -20,7 +20,7 @@ const MARQUEE_ITEMS_AR = [
   'أتمتة CODEMAGIC CI/CD',
   'CLEAN ARCHITECTURE و BLOC',
   'تكامل LARAVEL و FIREBASE',
-  'تصميم UI/UX (تقدير 95%)',
+  'تقييم عملاء 5.0 ★ موثّق',
   'عملاء مصر والخليج',
 ];
 
