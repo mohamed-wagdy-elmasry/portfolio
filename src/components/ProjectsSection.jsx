@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, CheckCircle2, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, X, CheckCircle2, ExternalLink, Globe } from 'lucide-react';
 import PhoneStage3D from './PhoneStage3D';
 import { PROJECTS, PROFILE } from '../data/portfolioData';
 import { GithubIcon } from './BrandIcons';
@@ -154,6 +154,18 @@ export default function ProjectsSection({ t, lang }) {
                                     ? 'Google Play'
                                     : 'Live'}
                               </span>
+                            </a>
+                          )}
+                          {project.webUrl && (
+                            <a
+                              href={project.webUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#9E7B2F]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#9E7B2F] transition hover:bg-[#9E7B2F] hover:text-white dark:border-[#D4AF37]/40 dark:text-[#D4AF37] dark:hover:bg-[#D4AF37] dark:hover:text-[#08080A]"
+                            >
+                              <Globe className="h-2.5 w-2.5" />
+                              <span>{lang === 'ar' ? 'الموقع' : 'Website'}</span>
                             </a>
                           )}
                           {project.githubUrl && (
@@ -349,6 +361,17 @@ export default function ProjectsSection({ t, lang }) {
                         : modalProject.storeUrl.includes('play.google.com')
                           ? 'Google Play'
                           : 'Store'}
+                    </a>
+                  )}
+                  {modalProject.webUrl && (
+                    <a
+                      href={modalProject.webUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E7B2F] hover:underline dark:text-[#D4AF37]"
+                    >
+                      <Globe className="h-4 w-4" />
+                      {lang === 'ar' ? 'الموقع الإلكتروني' : 'Live Website'}
                     </a>
                   )}
                   {modalProject.mostaqlUrl && (

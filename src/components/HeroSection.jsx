@@ -78,21 +78,14 @@ export default function HeroSection({ t, lang }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#111113] dark:text-[#F5F5F2] sm:text-5xl lg:text-[60px]"
+                className="font-display text-4xl font-bold leading-[1.12] tracking-tight text-[#111113] dark:text-[#F5F5F2] sm:text-5xl lg:text-[58px]"
               >
                 {isAr ? (
-                  <>
-                    محمد وجدي
-                    <span className="font-editorial block font-normal italic text-[#9E7B2F] dark:text-[#D4AF37]">
-                      المصري
-                    </span>
-                  </>
+                  'محمد وجدي المصري'
                 ) : (
                   <>
                     Mohamed
-                    <span className="font-editorial block text-5xl font-medium italic leading-[1.05] text-[#9E7B2F] dark:text-[#D4AF37] sm:text-6xl lg:text-[68px]">
-                      Wagdy Elmasry
-                    </span>
+                    <span className="block">Wagdy Elmasry</span>
                   </>
                 )}
               </motion.h1>
