@@ -5,9 +5,8 @@ export const PROFILE = {
   phone: '+20 1080797172',
   whatsappUrl: 'https://wa.me/201080797172',
   linkedin: 'https://www.linkedin.com/in/mohamed-wagdy-el-masry',
-  github: 'https://github.com/mohamed-wagdy-el-masry',
-  // Replace with your real CV PDF path in /public/cv.pdf or Google Drive link
-  cvUrl: '#',
+  github: 'https://github.com/mohamed-wagdy-elmasry',
+  cvUrl: asset('Mohamed-Wagdy-Elmasry-CV.pdf'),
   avatarUrl: asset('avatar.jpg'),
   freelanceLinks: [
     { name: 'Mostaql', nameAr: 'مستقل', url: 'https://mostaql.com/u/m_w_elmasry' },
@@ -613,7 +612,7 @@ export const PROJECTS = [
     storeUrl: 'https://apps.apple.com/us/app/drent/id6836017326',
     mostaqlUrl:
       'https://mostaql.com/portfolio/3953293-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%AA%D8%A3%D8%AC%D9%8A%D8%B1-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-drent-%D8%A8%D9%80-flutter-%D9%88%D9%86%D8%B4%D8%B1%D9%87-%D8%B9%D9%84%D9%89-apple-app-store',
-    githubUrl: null,
+    githubUrl: 'https://github.com/mohamed-wagdy-elmasry/durra-alaseel-user',
     icon: asset('projects/drent-icon.webp'),
     screenshots: [
       asset('projects/drent-store-1.webp'),
@@ -652,7 +651,7 @@ export const PROJECTS = [
     },
     tech: ['Flutter', 'iOS', 'Mada / Visa Wallet', 'Maps Delivery', 'KYC', 'App Store'],
     storeUrl: 'https://apps.apple.com/us/app/smart-rent/id6826288012',
-    githubUrl: null,
+    githubUrl: 'https://github.com/mohamed-wagdy-elmasry/smartrent-flutter',
     icon: asset('projects/smartrent-icon.webp'),
     screenshots: [
       asset('projects/smartrent-store-1.webp'),
@@ -731,7 +730,7 @@ export const PROJECTS = [
     },
     tech: ['Flutter', 'iOS', 'Offline-First', 'Local Notifications', 'App Store'],
     storeUrl: 'https://apps.apple.com/us/app/met-schedule/id6819042936',
-    githubUrl: 'https://github.com/mohamed-wagdy-elmasry',
+    githubUrl: 'https://github.com/mohamed-wagdy-elmasry/MET-Schedule',
     icon: asset('projects/met-icon.webp'),
     screenshots: [
       asset('projects/met-store-1.webp'),
@@ -888,7 +887,7 @@ export const PROJECTS = [
     storeUrl: null,
     mostaqlUrl:
       'https://mostaql.com/portfolio/3520549-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B0%D9%83%D9%8A-%D8%A8%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D9%82%D9%86%D9%8A-%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84-flutter-restful-api',
-    githubUrl: 'https://github.com/mohamed-wagdy-elmasry',
+    githubUrl: 'https://github.com/mohamed-wagdy-elmasry/Smart-Recipe-App',
     screenshots: [
       asset('projects/recipe-1.png'),
       asset('projects/recipe-2.png'),

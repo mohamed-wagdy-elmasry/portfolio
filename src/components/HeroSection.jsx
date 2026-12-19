@@ -70,7 +70,7 @@ export default function HeroSection({ t, lang }) {
               transition={{ duration: 0.6, delay: 1.0 }}
               className="font-mono-code text-xs tracking-[0.22em] text-[#9E7B2F] uppercase dark:text-[#D4AF37]"
             >
-              {isAr ? 'مطور تطبيقات موبايل • FLUTTER ENGINEER' : 'FLUTTER & MOBILE SOFTWARE ENGINEER'}
+              {isAr ? 'مطور تطبيقات Flutter' : 'FLUTTER DEVELOPER'}
             </motion.p>
 
             <div className="mt-4 py-1">

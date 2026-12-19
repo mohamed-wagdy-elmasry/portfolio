@@ -32,8 +32,17 @@ export default function Navbar({ lang, setLang, theme, setTheme, t }) {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a href="#top" className="group flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#9E7B2F]/40 font-editorial text-sm font-bold italic text-[#9E7B2F] transition group-hover:bg-[#D4AF37] group-hover:text-black dark:border-[#D4AF37]/40 dark:text-[#D4AF37]">
-            M
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#9E7B2F]/40 bg-[#111113] shadow-sm transition group-hover:border-[#D4AF37] group-hover:scale-105 dark:border-[#D4AF37]/45 dark:bg-[#0E0E12]">
+            <svg viewBox="0 0 32 32" fill="none" className="h-5 w-5" aria-hidden="true">
+              <path
+                d="M7 22V10L16 17.5L25 10V22"
+                stroke="#D4AF37"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="16" cy="23.5" r="1.4" fill="#D4AF37" />
+            </svg>
           </span>
           <span className="font-display text-sm font-bold tracking-[0.14em] uppercase text-[#111113] dark:text-[#F5F5F2]">
             {t.brand}
@@ -69,8 +78,9 @@ export default function Navbar({ lang, setLang, theme, setTheme, t }) {
           </button>
 
           <a
-            href={PROFILE.cvUrl === '#' ? '#contact' : PROFILE.cvUrl}
-            target={PROFILE.cvUrl === '#' ? undefined : '_blank'}
+            href={PROFILE.cvUrl}
+            download="Mohamed-Wagdy-Elmasry-CV.pdf"
+            target="_blank"
             rel="noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#111113] px-4 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F5F5F2] transition hover:bg-[#9E7B2F] dark:bg-[#F5F5F2] dark:text-[#08080A] dark:hover:bg-[#D4AF37]"
           >
@@ -107,6 +117,17 @@ export default function Navbar({ lang, setLang, theme, setTheme, t }) {
                   {item.label}
                 </a>
               ))}
+              <a
+                href={PROFILE.cvUrl}
+                download="Mohamed-Wagdy-Elmasry-CV.pdf"
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#111113] px-4 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#F5F5F2] dark:bg-[#D4AF37] dark:text-[#08080A]"
+              >
+                <span>{t.nav.resume}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           </motion.div>
         )}

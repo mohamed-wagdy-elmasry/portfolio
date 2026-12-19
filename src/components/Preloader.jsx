@@ -41,7 +41,7 @@ export default function Preloader({ lang }) {
         >
           <div className="flex w-full max-w-6xl items-center justify-between font-mono-code text-[11px] tracking-[0.22em] text-zinc-500 uppercase">
             <span>PORTFOLIO / 2026</span>
-            <span>FLUTTER ENGINEER</span>
+            <span>{isAr ? 'مطور تطبيقات FLUTTER' : 'FLUTTER DEVELOPER'}</span>
           </div>
 
           <div className="text-center">

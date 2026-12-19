@@ -6,7 +6,7 @@ import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 export default function ContactSection({ t, lang }) {
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [showMoreLinks, setShowMoreLinks] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -17,22 +17,58 @@ export default function ContactSection({ t, lang }) {
   const isAr = lang === 'ar';
   const moreLinks = PROFILE.moreFreelanceLinks || [];
 
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}`;
+
+  const gmailFallbackUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}&su=${encodeURIComponent(
+    `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\n\nDetails:\n${formData.message}`
+  )}`;
+
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(PROFILE.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${formData.projectType}\n\nDetails:\n${formData.message}`
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    setStatus('sending');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          project_type: formData.projectType,
+          message: formData.message,
+          _subject: `[Portfolio Inquiry] ${formData.projectType} - ${formData.name}`,
+          _template: 'table',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success !== 'false') {
+        setStatus('sent');
+        setFormData({
+          name: '',
+          email: '',
+          projectType: t.contact.form.projectTypes[0],
+          message: '',
+        });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -55,7 +91,9 @@ export default function ContactSection({ t, lang }) {
           <div className="mt-8 space-y-4 border-t border-black/[0.08] pt-7 dark:border-white/[0.08]">
             <div className="flex items-center justify-between gap-2">
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="truncate text-sm font-semibold text-[#111113] hover:text-[#9E7B2F] dark:text-[#F5F5F2] dark:hover:text-[#D4AF37]"
               >
                 {PROFILE.email}
@@ -245,15 +283,38 @@ export default function ContactSection({ t, lang }) {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-[#111113] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#F5F5F2] transition hover:bg-[#9E7B2F] dark:bg-[#F5F5F2] dark:text-[#08080A] dark:hover:bg-[#D4AF37] cursor-pointer"
+              disabled={status === 'sending'}
+              className="inline-flex items-center gap-2 rounded-full bg-[#111113] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#F5F5F2] transition hover:bg-[#9E7B2F] disabled:opacity-60 dark:bg-[#F5F5F2] dark:text-[#08080A] dark:hover:bg-[#D4AF37] cursor-pointer"
             >
-              <span>{t.contact.form.submit}</span>
+              <span>
+                {status === 'sending'
+                  ? isAr
+                    ? 'جاري الإرسال...'
+                    : 'SENDING...'
+                  : t.contact.form.submit}
+              </span>
               <ArrowUpRight className="h-4 w-4" />
             </button>
 
-            {submitted && (
-              <p className="text-xs font-medium text-[#9E7B2F] dark:text-[#D4AF37]">
-                {t.contact.form.sentTitle} {t.contact.form.sentDesc}
+            {status === 'sent' && (
+              <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                {isAr
+                  ? 'تم إرسال رسالتك بنجاح إلى بريد محمد!'
+                  : "Message sent successfully to Mohamed's Gmail!"}
+              </p>
+            )}
+
+            {status === 'error' && (
+              <p className="text-xs font-medium text-rose-600 dark:text-rose-400">
+                {isAr ? 'تعذر الإرسال المباشر — ' : 'Direct send failed — '}
+                <a
+                  href={gmailFallbackUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline font-bold"
+                >
+                  {isAr ? 'افتح Gmail لإرسالها فوراً' : 'Open Gmail Compose'}
+                </a>
               </p>
             )}
           </div>

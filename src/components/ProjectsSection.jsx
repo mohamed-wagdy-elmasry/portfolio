@@ -131,6 +131,18 @@ export default function ProjectsSection({ t, lang }) {
                               </span>
                             </a>
                           )}
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 rounded-full border border-black/15 px-2.5 py-0.5 text-[10px] font-semibold text-stone-700 transition hover:border-[#9E7B2F] hover:text-[#9E7B2F] dark:border-white/15 dark:text-zinc-300 dark:hover:border-[#D4AF37] dark:hover:text-[#D4AF37]"
+                            >
+                              <GithubIcon className="h-2.5 w-2.5" />
+                              <span>GitHub</span>
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
